@@ -154,5 +154,23 @@ class TrackerTests(unittest.TestCase):
         self.assertNotIn("/a)", out)
 
 
+class FailureStatusTests(unittest.TestCase):
+    def test_403_is_blocked_not_broken(self):
+        import requests
+        resp = requests.Response()
+        resp.status_code = 403
+        self.assertEqual(t.failure_result(requests.HTTPError(response=resp)), "blocked")
+        resp.status_code = 500
+        self.assertEqual(t.failure_result(requests.HTTPError(response=resp)), "HTTPError")
+        self.assertEqual(t.failure_result(ValueError("x")), "ValueError")
+
+    def test_blocked_status_wording(self):
+        s = t.Status("au_scamwatch", "Scamwatch", "ACCC", "https://example.gov.au",
+                     "10", "11", "2026-11-30", "2026-11-16", "blocked")
+        table = t.status_table([s])
+        self.assertIn("Paused", table)
+        self.assertNotIn("Needs a look", table)
+
+
 if __name__ == "__main__":
     unittest.main()

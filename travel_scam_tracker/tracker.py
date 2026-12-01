@@ -141,7 +141,12 @@ def status_table(statuses: list[Status]) -> str:
     lines = ["| Source | Publisher | On page | Travel advisories logged | Last new | Last checked | Status |",
              "|---|---|---|---|---|---|---|"]
     for s in statuses:
-        result = "OK" if s.result == "ok" else f"Needs a look: {md(s.result)}"
+        if s.result == "ok":
+            result = "OK"
+        elif s.result == "blocked":
+            result = "Paused: the site is refusing automated requests from GitHub's servers"
+        else:
+            result = f"Needs a look: {md(s.result)}"
         lines.append(f"| [{s.label}]({s.url}) | {s.publisher} | {s.on_page or '-'} | "
                      f"{s.travel_logged or '0'} | {s.last_new or '-'} | {s.last_checked} | {result} |")
     return "\n".join(lines)
@@ -196,6 +201,15 @@ def update_readme(statuses: list[Status], rows: list[Logged], path: Path = READM
 
 # ---------------------------------------------------------------- run
 
+def failure_result(exc: Exception) -> str:
+    """A 403 means the site is turning away automated requests (the same thing
+    the FTC does), not that the tracker broke, so it gets its own status."""
+    resp = getattr(exc, "response", None)
+    if getattr(resp, "status_code", None) == 403:
+        return "blocked"
+    return type(exc).__name__
+
+
 def run() -> int:
     today = date.today().isoformat()
     logged_all = read_csv(ADVISORIES_PATH, Logged)
@@ -227,7 +241,7 @@ def run() -> int:
             count = sum(1 for r in logged_all if r.source == src.key)
             statuses.append(Status(src.key, src.label, src.publisher, src.url,
                                    old.on_page if old else "", str(count), today,
-                                   old.last_new if old else "", type(exc).__name__))
+                                   old.last_new if old else "", failure_result(exc)))
             print(f"{src.label}: FAILED ({type(exc).__name__}: {exc})")
 
     write_csv(ADVISORIES_PATH, logged_all, Logged)

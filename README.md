@@ -16,10 +16,12 @@ I wanted one place that pulls out just the travel-related ones and tags what kin
 | Source | Publisher | On page | Travel advisories logged | Last new | Last checked | Status |
 |---|---|---|---|---|---|---|
 | [FBI IC3 PSAs](https://www.ic3.gov/PSA) | FBI Internet Crime Complaint Center | 28 | 0 | - | 2026-11-27 | OK |
-| [Scamwatch News and Alerts](https://www.scamwatch.gov.au/about-us/news-and-alerts) | Scamwatch (ACCC, Australia) | 10 | 11 | 2026-11-16 | 2026-11-27 | Needs a look: HTTPError |
+| [Scamwatch News and Alerts](https://www.scamwatch.gov.au/about-us/news-and-alerts) | Scamwatch (ACCC, Australia) | 10 | 11 | 2026-11-16 | 2026-11-27 | Paused: the site is refusing automated requests from GitHub's servers |
 <!-- STATUS:END -->
 
 A 0 means the source is being checked but hasn't posted a travel-related warning, not that it's broken. The FBI's PSAs mostly cover ransomware, investment, and impersonation fraud, so travel alerts there are rare.
+
+"Paused" means the source's website has started turning away automated requests from GitHub's servers. Everything logged before that stays in the log, and the tracker keeps checking each weekday, so it picks back up on its own if the site allows it again.
 
 ## Travel advisories, newest first
 
@@ -65,7 +67,7 @@ An advisory can have more than one type. A fake-support-number warning about can
 ## Sources
 
 - **FBI IC3 Public Service Announcements (US):** the FBI Internet Crime Complaint Center's alerts on active fraud schemes.
-- **Scamwatch News and Alerts (Australia):** the ACCC's National Anti-Scam Centre warnings, going back to 2008. The first run read the full archive, so the log starts with real history.
+- **Scamwatch News and Alerts (Australia):** the ACCC's National Anti-Scam Centre warnings, going back to 2008. The first run read the full archive, so the log starts with real history. Since late November 2026, Scamwatch has been answering "403 Forbidden" to requests from GitHub's servers, so it shows as paused until that changes.
 
 **About the FTC:** the FTC's Consumer Alerts are the best US source for travel scam warnings, and the code to read them is included. But the FTC's sites answer "404 Not Found" to automated requests from GitHub's servers, even for pages that load fine in a browser, so those sources are switched off in the scheduled run. They're set with `enabled=False` in [`sources.py`](travel_scam_tracker/sources.py) and can be turned back on if that changes.
 
@@ -109,7 +111,7 @@ Scamwatch news and alerts ─┘                                    ▲
 
 ## Built-in safety checks
 
-- **One bad source doesn't stop the others.** A source that fails to download or parse is flagged in the status table, and the rest still run.
+- **One bad source doesn't stop the others.** A source that fails to download or parse is flagged in the status table, and the rest still run. A site that blocks automated requests is marked "Paused" rather than broken, so the table tells the difference.
 - **No silent failures.** If a page loads but no advisories are found, the tracker treats it as a layout change that needs a look, not as "nothing new today."
 - **One bad page doesn't lose an advisory.** If a single advisory page won't load, it's classified on its title and summary instead.
 
