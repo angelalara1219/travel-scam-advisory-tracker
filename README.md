@@ -15,8 +15,8 @@ I wanted one place that pulls out just the travel-related ones and tags what kin
 <!-- STATUS:START -->
 | Source | Publisher | On page | Travel advisories logged | Last new | Last checked | Status |
 |---|---|---|---|---|---|---|
-| [FBI IC3 PSAs](https://www.ic3.gov/PSA) | FBI Internet Crime Complaint Center | 28 | 0 | - | 2026-12-01 | OK |
-| [Scamwatch News and Alerts](https://www.scamwatch.gov.au/about-us/news-and-alerts) | Scamwatch (ACCC, Australia) | 10 | 11 | 2026-11-16 | 2026-12-01 | Paused: the site is refusing automated requests from GitHub's servers |
+| [FBI IC3 PSAs](https://www.ic3.gov/PSA) | FBI Internet Crime Complaint Center | 29 | 1 | 2026-12-02 | 2026-12-02 | OK |
+| [Scamwatch News and Alerts](https://www.scamwatch.gov.au/about-us/news-and-alerts) | Scamwatch (ACCC, Australia) | 10 | 11 | 2026-11-16 | 2026-12-02 | Paused: the site is refusing automated requests from GitHub's servers |
 <!-- STATUS:END -->
 
 A 0 means the source is being checked but hasn't posted a travel-related warning, not that it's broken. The FBI's PSAs mostly cover ransomware, investment, and impersonation fraud, so travel alerts there are rare.
@@ -28,10 +28,11 @@ A 0 means the source is being checked but hasn't posted a travel-related warning
 Travel scam warnings come in waves around holidays, major events, and airline disruptions, so this list includes the full Scamwatch archive back to 2008, not just this year.
 
 <!-- LATEST:START -->
-**11 travel advisories logged**, published 2008 to 2026. Most recent: 2026-11-16.
+**12 travel advisories logged**, published 2008 to 2026. Most recent: 2026-12-01.
 
 | Published | Source | Advisory | Scam type |
 |---|---|---|---|
+| 2026-12-01 | FBI IC3 PSAs | [Investment Fraud Scheme Involving Cryptocurrency and Travel to Europe](https://www.ic3.gov/PSA/2026/PSA261201) | Fake customer support; Phishing, texts and fake websites; Travel deals and prizes |
 | 2026-11-16 | Scamwatch News and Alerts | [Scam alert: Scammers don't take holidays - but they can ruin yours](https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-dont-take-holidays-but-they-can-ruin-yours) | Airline and ticket booking; Fake customer support; Cancellation, refund and rebooking; Loyalty miles and points; Lodging, rentals and timeshares; Documents and government services |
 | 2026-02-09 | Scamwatch News and Alerts | [Scam alert: Qantas impersonation scam](https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-qantas-impersonation-scam) | Airline and ticket booking; Fake customer support; Cancellation, refund and rebooking; Loyalty miles and points; Phishing, texts and fake websites |
 | 2014-07-21 | Scamwatch News and Alerts | [Beware of scammers taking advantage of the Malaysia Airlines Flight MH17 tragedy](https://www.scamwatch.gov.au/about-us/news-and-alerts/beware-of-scammers-taking-advantage-of-the-malaysia-airlines-flight-mh17-tragedy) | Airline and ticket booking |
@@ -53,13 +54,13 @@ Full log: [`data/advisories.csv`](data/advisories.csv)
 | Scam type | Advisories |
 |---|---|
 | Airline and ticket booking | 8 |
-| Fake customer support | 2 |
+| Fake customer support | 3 |
 | Cancellation, refund and rebooking | 3 |
 | Loyalty miles and points | 2 |
 | Lodging, rentals and timeshares | 4 |
-| Phishing, texts and fake websites | 1 |
+| Phishing, texts and fake websites | 2 |
 | Documents and government services | 1 |
-| Travel deals and prizes | 0 |
+| Travel deals and prizes | 1 |
 <!-- CATEGORIES:END -->
 
 An advisory can have more than one type. A fake-support-number warning about canceled flights counts under airline booking, fake customer support, and cancellations.
